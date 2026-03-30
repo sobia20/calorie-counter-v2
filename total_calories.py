@@ -1,61 +1,7 @@
 import googleapiclient.discovery
-
 from google import genai
-import requests
-import json
 import config_loader
 
-
-def sum_calories(food_list: list) -> int:
-    """Returns the sum of all calories in the food_list"""
-
-    total_calories = 0.0
-    
-    for item in food_list:
-        try:
-            total_calories += item['calories']
-        except KeyError:
-            print(f"Error: Item {item['food_name']} is missing the 'calories' key.")
-        except TypeError:
-            print(f"Error: Calorie value for {item['food_name']} is not a number.")
-            
-    return round(total_calories,2)
-
-
-def filter_food_list(nutrition_data: dict) -> list:
-    """Returns a list of foods with filtered key value pairs."""
-
-    return [
-        {
-            "food_name": n['food_name'],
-            "calories": n['nf_calories'],
-            "serving_qty": n['serving_qty'],
-            "serving_unit": n['serving_unit']
-        }
-        for n in nutrition_data['foods']
-    ]
-
-
-def fetch_nutrition(ingredients: str) -> int:
-    """ Passes a list of comma separated ingredients with their quantity to the nutritionix api and returns the sum of all calories in the food list """
-    
-    url = "https://trackapi.nutritionix.com/v2/natural/nutrients"
-
-    headers = {
-        "Content-Type": "application/json",
-        "x-app-id": config_loader.NUTRITIONIX_ID,   
-        "x-app-key": config_loader.NUTRITIONIX_API_KEY 
-    }
-
-    payload = {
-        "query": ingredients
-    }
-    response = requests.post(url, headers=headers, data=json.dumps(payload))
-    nutrition_data = response.json()
-
-    filtered_food_list = filter_food_list(nutrition_data)
-    return sum_calories(filtered_food_list)   
-    
 
 def extract_ingredients(ingredients: str) -> str:
     """Gives a list of ingredients to Gemini for sanitising and returns the sanitised response"""
@@ -153,8 +99,7 @@ def main():
     sanitised_ingredients = extract_ingredients(ingredients["ingredients"])
     # print('gemini ingredients: ', sanitised_ingredients)
 
-    total_calories = fetch_nutrition(sanitised_ingredients)
-    print(f"Total kilo calories in the {title} is", total_calories)
+    
     
 
 if __name__ == "__main__":

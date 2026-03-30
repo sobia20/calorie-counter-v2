@@ -1,3 +1,5 @@
 .env
 poetry.lock
 __pycache__
+Foundation_foods
+SR_legacy_foods

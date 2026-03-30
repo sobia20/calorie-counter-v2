@@ -1,5 +1,5 @@
 [tool.poetry]
-name = "youtube-python"
+name = "youtube-python-v2"
 version = "0.1.0"
 description = ""
 authors = ["Sobia Khalid <sobia.khalid.2126@gmail.com>"]
@@ -10,6 +10,7 @@ python = "^3.11"
 google-api-python-client = "^2.172.0"
 google-genai = "^1.29.0"
 python-dotenv = "^1.1.1"
+psycopg2 = "^2.9.11"
 
 
 [build-system]
